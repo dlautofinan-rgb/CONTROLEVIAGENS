@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- saved from url=(0066)file:///C:/Users/danie/Downloads/Nova%20pasta/controleviagens.html -->
-<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Controle por Viagens - Motorista</title>
-    <link href="./Sistema de Controle por Viagens - Motorista_files/css2" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0f172a;
@@ -48,7 +48,6 @@
             padding-bottom: 24px;
         }
 
-        /* Top Header */
         .app-header {
             background: linear-gradient(135deg, #1e293b, #0f172a);
             border: 1px solid var(--border-color);
@@ -83,7 +82,12 @@
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        /* Metrics Bar */
+        .badge-status.concluida {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -117,7 +121,6 @@
             color: var(--accent-green);
         }
 
-        /* Tab Navigation */
         .tab-nav {
             display: flex;
             background: var(--bg-card);
@@ -154,7 +157,6 @@
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
 
-        /* Content Sections */
         .tab-content {
             display: none;
         }
@@ -181,7 +183,6 @@
             color: var(--text-primary);
         }
 
-        /* Form Controls */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -226,7 +227,6 @@
             background: #1a2234;
         }
 
-        /* Category Toggle Buttons */
         .category-toggle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -253,7 +253,6 @@
             color: #ffffff;
         }
 
-        /* Smart Display Card */
         .calc-display {
             background: rgba(16, 185, 129, 0.08);
             border: 1px dashed var(--accent-green);
@@ -278,7 +277,6 @@
             color: var(--accent-green);
         }
 
-        /* Smart Action Buttons */
         .btn-primary {
             width: 100%;
             background: var(--accent-green);
@@ -302,6 +300,29 @@
             background: var(--accent-green-hover);
         }
 
+        .btn-finish {
+            width: 100%;
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        .btn-finish:hover {
+            background: #2563eb;
+        }
+
         .btn-secondary {
             background: rgba(255, 255, 255, 0.08);
             color: var(--text-primary);
@@ -313,7 +334,6 @@
             cursor: pointer;
         }
 
-        /* Records Table / List */
         .records-list {
             display: flex;
             flex-direction: column;
@@ -382,20 +402,15 @@
         }
         .badge-tag.alim { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); }
         .badge-tag.outros { background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
-
     </style>
 </head>
 <body>
 
 <div class="app-container">
-
-    <!-- App Header & Global Trip Stats -->
     <header class="app-header">
         <div class="app-header-top">
-            <div class="app-title">
-                🚛 Controle de Viagem
-            </div>
-            <span class="badge-status">● Viagem Em Andamento</span>
+            <div class="app-title">🚛 Controle de Viagem</div>
+            <span class="badge-status" id="header-status">● Viagem Em Andamento</span>
         </div>
         <div class="metrics-grid">
             <div class="metric-card">
@@ -413,27 +428,25 @@
         </div>
     </header>
 
-    <!-- Navigation Tabs -->
     <nav class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab(&#39;viagens&#39;, this)">
+        <button class="tab-btn active" onclick="switchTab('viagens', this)">
             <span class="icon">⛽</span>
             <span>Viagens</span>
         </button>
-        <button class="tab-btn" onclick="switchTab(&#39;despesas&#39;, this)">
+        <button class="tab-btn" onclick="switchTab('despesas', this)">
             <span class="icon">💸</span>
             <span>Despesas</span>
         </button>
-        <button class="tab-btn" onclick="switchTab(&#39;manutencao&#39;, this)">
+        <button class="tab-btn" onclick="switchTab('manutencao', this)">
             <span class="icon">🛠️</span>
             <span>Manutenção</span>
         </button>
-        <button class="tab-btn" onclick="switchTab(&#39;resumo&#39;, this)">
+        <button class="tab-btn" onclick="switchTab('resumo', this)">
             <span class="icon">📊</span>
             <span>Resumo</span>
         </button>
     </nav>
 
-    <!-- TAB 1: VIAGENS & ABASTECIMENTOS -->
     <main id="tab-viagens" class="tab-content active">
         <div class="card">
             <div class="card-title">
@@ -444,19 +457,19 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Data</label>
-                        <input type="date" id="v-data" required="">
+                        <input type="date" id="v-data" required>
                     </div>
                     <div class="form-group">
                         <label>Cidade / UF</label>
-                        <input type="text" id="v-cidade" placeholder="Ex: Curitiba / PR" required="">
+                        <input type="text" id="v-cidade" placeholder="Ex: Curitiba / PR" required>
                     </div>
                     <div class="form-group full-width">
                         <label>Posto de Abastecimento</label>
-                        <input type="text" id="v-posto" placeholder="Ex: Posto Graal Curitiba" required="">
+                        <input type="text" id="v-posto" placeholder="Ex: Posto Graal Curitiba" required>
                     </div>
                     <div class="form-group">
                         <label>Litros Abastecidos (L)</label>
-                        <input type="number" step="0.01" id="v-litros" placeholder="0.00" oninput="calcMedia()" required="">
+                        <input type="number" step="0.01" id="v-litros" placeholder="0.00" oninput="calcMedia()" required>
                     </div>
                     <div class="form-group">
                         <label>Valor ARLA (R$)</label>
@@ -464,11 +477,11 @@
                     </div>
                     <div class="form-group">
                         <label>KM Inicial</label>
-                        <input type="number" id="v-km-inicial" placeholder="0" oninput="calcMedia()" required="">
+                        <input type="number" id="v-km-inicial" placeholder="0" oninput="calcMedia()" required>
                     </div>
                     <div class="form-group">
                         <label>KM Final</label>
-                        <input type="number" id="v-km-final" placeholder="0" oninput="calcMedia()" required="">
+                        <input type="number" id="v-km-final" placeholder="0" oninput="calcMedia()" required>
                     </div>
                 </div>
 
@@ -480,46 +493,42 @@
                     <div class="calc-value" id="v-media-preview">0.00 km/L</div>
                 </div>
 
-                <button type="submit" class="btn-primary">
-                    💾 Registrar Trecho de Viagem
-                </button>
+                <button type="submit" class="btn-primary">💾 Registrar Trecho no Firebase</button>
+                <button type="button" class="btn-finish" onclick="concluirViagem()">🏁 Concluir Viagem</button>
             </form>
         </div>
 
         <div class="card">
             <div class="card-title">Trechos Registrados nesta Viagem</div>
-            <div class="records-list" id="list-viagens"><div class="empty-state">Nenhum abastecimento/trecho registrado ainda.</div></div>
+            <div class="records-list" id="list-viagens">
+                <div class="empty-state">Carregando dados do Firebase...</div>
+            </div>
         </div>
     </main>
 
-    <!-- TAB 2: DESPESAS -->
     <main id="tab-despesas" class="tab-content">
         <div class="card">
             <div class="card-title">Lançar Nova Despesa</div>
             <form id="form-despesa" onsubmit="addDespesa(event)">
                 <div class="form-group full-width" style="margin-bottom: 12px;">
                     <label>Data da Despesa</label>
-                    <input type="date" id="d-data" required="">
+                    <input type="date" id="d-data" required>
                 </div>
 
                 <label style="margin-bottom: 6px; display:block;">Selecione a Categoria</label>
                 <div class="category-toggle">
-                    <button type="button" id="cat-btn-alimentacao" class="cat-btn active" onclick="selectCategory(&#39;alimentacao&#39;)">
-                        🍎 Alimentação
-                    </button>
-                    <button type="button" id="cat-btn-outros" class="cat-btn" onclick="selectCategory(&#39;outros&#39;)">
-                        🏷️ Outros
-                    </button>
+                    <button type="button" id="cat-btn-alimentacao" class="cat-btn active" onclick="selectCategory('alimentacao')">🍎 Alimentação</button>
+                    <button type="button" id="cat-btn-outros" class="cat-btn" onclick="selectCategory('outros')">🏷️ Outros</button>
                 </div>
 
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Valor Alimentação (R$)</label>
-                        <input type="number" step="0.01" id="d-valor-alim" placeholder="0.00" required="">
+                        <input type="number" step="0.01" id="d-valor-alim" placeholder="0.00" required>
                     </div>
                     <div class="form-group">
                         <label>Valor Outros (R$)</label>
-                        <input type="number" step="0.01" id="d-valor-outros" placeholder="0.00" disabled="" required="">
+                        <input type="number" step="0.01" id="d-valor-outros" placeholder="0.00" disabled required>
                     </div>
                     <div class="form-group full-width">
                         <label>Descrição / Observação</label>
@@ -527,19 +536,18 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn-primary">
-                    ➕ Adicionar Despesa
-                </button>
+                <button type="submit" class="btn-primary">➕ Salvar Despesa no Firebase</button>
             </form>
         </div>
 
         <div class="card">
             <div class="card-title">Histórico de Despesas</div>
-            <div class="records-list" id="list-despesas"><div class="empty-state">Nenhuma despesa lançada nesta viagem.</div></div>
+            <div class="records-list" id="list-despesas">
+                <div class="empty-state">Carregando dados do Firebase...</div>
+            </div>
         </div>
     </main>
 
-    <!-- TAB 3: MANUTENÇÕES -->
     <main id="tab-manutencao" class="tab-content">
         <div class="card">
             <div class="card-title">Registro de Manutenção</div>
@@ -547,35 +555,34 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Data</label>
-                        <input type="date" id="m-data" required="">
+                        <input type="date" id="m-data" required>
                     </div>
                     <div class="form-group">
                         <label>Empresa / Oficina</label>
-                        <input type="text" id="m-empresa" placeholder="Ex: Auto Elétrica Silva" required="">
+                        <input type="text" id="m-empresa" placeholder="Ex: Auto Elétrica Silva" required>
                     </div>
                     <div class="form-group full-width">
                         <label>Serviço Realizado</label>
-                        <input type="text" id="m-servico" placeholder="Ex: Troca de Pneu / Reparo de Freios" required="">
+                        <input type="text" id="m-servico" placeholder="Ex: Troca de Pneu / Reparo de Freios" required>
                     </div>
                     <div class="form-group full-width">
                         <label>Valor Total do Serviço (R$)</label>
-                        <input type="number" step="0.01" id="m-valor" placeholder="0.00" required="">
+                        <input type="number" step="0.01" id="m-valor" placeholder="0.00" required>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-primary">
-                    🔧 Salvar Manutenção
-                </button>
+                <button type="submit" class="btn-primary">🔧 Salvar Manutenção no Firebase</button>
             </form>
         </div>
 
         <div class="card">
             <div class="card-title">Serviços Realizados</div>
-            <div class="records-list" id="list-manutencoes"><div class="empty-state">Nenhuma manutenção registrada.</div></div>
+            <div class="records-list" id="list-manutencoes">
+                <div class="empty-state">Carregando dados do Firebase...</div>
+            </div>
         </div>
     </main>
 
-    <!-- TAB 4: RESUMO DA VIAGEM -->
     <main id="tab-resumo" class="tab-content">
         <div class="card">
             <div class="card-title">
@@ -584,86 +591,153 @@
             </div>
 
             <div style="margin-top: 10px;">
-                <div class="summary-row">
-                    <span>Quilometragem Inicial:</span>
-                    <strong id="sum-km-ini">0 km</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Quilometragem Final:</span>
-                    <strong id="sum-km-fim">0 km</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Distância Total Percorrida:</span>
-                    <strong id="sum-km-total">0 km</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Total Litros Abastecidos:</span>
-                    <strong id="sum-litros">0.00 L</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Média Geral de Combustível:</span>
-                    <strong style="color: var(--accent-green)" id="sum-media">0.00 km/L</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Gasto com ARLA:</span>
-                    <strong id="sum-arla">R$ 0.00</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Despesas com Alimentação:</span>
-                    <strong id="sum-alim">R$ 0.00</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Outras Despesas:</span>
-                    <strong id="sum-outros">R$ 0.00</strong>
-                </div>
-                <div class="summary-row">
-                    <span>Total Manutenções:</span>
-                    <strong id="sum-manut">R$ 0.00</strong>
-                </div>
-                <div class="summary-row">
-                    <span>CUSTO TOTAL DA VIAGEM:</span>
-                    <strong id="sum-total-geral">R$ 0,00</strong>
-                </div>
+                <div class="summary-row"><span>Quilometragem Inicial:</span><strong id="sum-km-ini">0 km</strong></div>
+                <div class="summary-row"><span>Quilometragem Final:</span><strong id="sum-km-fim">0 km</strong></div>
+                <div class="summary-row"><span>Distância Total Percorrida:</span><strong id="sum-km-total">0 km</strong></div>
+                <div class="summary-row"><span>Total Litros Abastecidos:</span><strong id="sum-litros">0.00 L</strong></div>
+                <div class="summary-row"><span>Média Geral de Combustível:</span><strong style="color: var(--accent-green)" id="sum-media">0.00 km/L</strong></div>
+                <div class="summary-row"><span>Gasto com ARLA:</span><strong id="sum-arla">R$ 0,00</strong></div>
+                <div class="summary-row"><span>Despesas com Alimentação:</span><strong id="sum-alim">R$ 0,00</strong></div>
+                <div class="summary-row"><span>Outras Despesas:</span><strong id="sum-outros">R$ 0,00</strong></div>
+                <div class="summary-row"><span>Total Manutenções:</span><strong id="sum-manut">R$ 0,00</strong></div>
+                <div class="summary-row"><span>CUSTO TOTAL DA VIAGEM:</span><strong id="sum-total-geral">R$ 0,00</strong></div>
             </div>
         </div>
 
-        <button class="btn-primary" style="background: #ef4444;" onclick="resetViagem()">
-            🔄 Finalizar &amp; Iniciar Nova Viagem
-        </button>
+        <button class="btn-primary" style="background: #ef4444;" onclick="resetViagem()">🔄 Reiniciar & Iniciar Nova Viagem</button>
     </main>
-
 </div>
 
-<script>
-    // State Store
-    let currentCategory = 'alimentacao';
-    let appData = {
-        viagens: [],
-        despesas: [],
-        manutencoes: []
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, push, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCuFiZ4H9u3-od3lVXy2BXLiPHmnQRw1Lw",
+        authDomain: "dl-auto-33f62.firebaseapp.com",
+        databaseURL: "https://dl-auto-33f62-default-rtdb.firebaseio.com",
+        projectId: "dl-auto-33f62",
+        storageBucket: "dl-auto-33f62.firebasestorage.app",
+        messagingSenderId: "81729132461",
+        appId: "1:81729132461:web:2e2431377d67467c863324"
     };
 
-    // Initialize Default Dates to Today
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.appData = { viagens: [], despesas: [], manutencoes: [], status: "Em Andamento" };
+    window.currentCategory = 'alimentacao';
+
+    const dbRef = ref(db, 'dados_viagem');
+    onValue(dbRef, (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+            window.appData = {
+                viagens: val.viagens ? Object.values(val.viagens) : [],
+                despesas: val.despesas ? Object.values(val.despesas) : [],
+                manutencoes: val.manutencoes ? Object.values(val.manutencoes) : [],
+                status: val.status || "Em Andamento"
+            };
+        } else {
+            window.appData = { viagens: [], despesas: [], manutencoes: [], status: "Em Andamento" };
+        }
+        render();
+    });
+
+    window.addViagem = function(e) {
+        e.preventDefault();
+        const data = document.getElementById('v-data').value;
+        const cidade = document.getElementById('v-cidade').value;
+        const posto = document.getElementById('v-posto').value;
+        const litros = parseFloat(document.getElementById('v-litros').value) || 0;
+        const arla = parseFloat(document.getElementById('v-arla').value) || 0;
+        const kmInicial = parseFloat(document.getElementById('v-km-inicial').value) || 0;
+        const kmFinal = parseFloat(document.getElementById('v-km-final').value) || 0;
+
+        if (kmFinal <= kmInicial) {
+            alert('O KM Final deve ser maior que o KM Inicial!');
+            return;
+        }
+
+        const dist = kmFinal - kmInicial;
+        const media = litros > 0 ? (dist / litros).toFixed(2) : '0.00';
+
+        push(ref(db, 'dados_viagem/viagens'), { data, cidade, posto, litros, arla, kmInicial, kmFinal, dist, media });
+
+        document.getElementById('v-km-inicial').value = kmFinal;
+        document.getElementById('v-km-final').value = '';
+        document.getElementById('v-litros').value = '';
+        document.getElementById('v-arla').value = '';
+        calcMedia();
+    };
+
+    window.addDespesa = function(e) {
+        e.preventDefault();
+        const data = document.getElementById('d-data').value;
+        const desc = document.getElementById('d-desc').value || 'Sem descrição';
+        const valAlim = parseFloat(document.getElementById('d-valor-alim').value) || 0;
+        const valOutros = parseFloat(document.getElementById('d-valor-outros').value) || 0;
+
+        push(ref(db, 'dados_viagem/despesas'), {
+            data,
+            categoria: window.currentCategory,
+            valAlim,
+            valOutros,
+            valorTotal: window.currentCategory === 'alimentacao' ? valAlim : valOutros,
+            desc
+        });
+
+        document.getElementById('d-valor-alim').value = '';
+        document.getElementById('d-valor-outros').value = '';
+        document.getElementById('d-desc').value = '';
+    };
+
+    window.addManutencao = function(e) {
+        e.preventDefault();
+        const data = document.getElementById('m-data').value;
+        const empresa = document.getElementById('m-empresa').value;
+        const servico = document.getElementById('m-servico').value;
+        const valor = parseFloat(document.getElementById('m-valor').value) || 0;
+
+        push(ref(db, 'dados_viagem/manutencoes'), { data, empresa, servico, valor });
+
+        document.getElementById('m-empresa').value = '';
+        document.getElementById('m-servico').value = '';
+        document.getElementById('m-valor').value = '';
+    };
+
+    window.concluirViagem = function() {
+        if (confirm('Deseja marcar esta viagem como Concluída no Firebase?')) {
+            update(ref(db, 'dados_viagem'), { status: "Concluída" });
+            alert('Viagem concluída com sucesso!');
+        }
+    };
+
+    window.resetViagem = function() {
+        if (confirm('Deseja realmente limpar todos os dados cadastrados no Firebase para iniciar uma nova viagem?')) {
+            set(ref(db, 'dados_viagem'), null);
+            alert('Dados limpos com sucesso!');
+        }
+    };
+</script>
+
+<script>
     document.addEventListener('DOMContentLoaded', () => {
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('v-data').value = today;
         document.getElementById('d-data').value = today;
         document.getElementById('m-data').value = today;
-        loadData();
     });
 
-    // Tab Switching Logic
     function switchTab(tabId, element) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        
         document.getElementById('tab-' + tabId).classList.add('active');
         element.classList.add('active');
     }
 
-    // Category Selector in Despesas Tab
     function selectCategory(cat) {
-        currentCategory = cat;
+        window.currentCategory = cat;
         const btnAlim = document.getElementById('cat-btn-alimentacao');
         const btnOutros = document.getElementById('cat-btn-outros');
         const inputAlim = document.getElementById('d-valor-alim');
@@ -684,175 +758,72 @@
         }
     }
 
-    // Smart Calculation for Viagem
     function calcMedia() {
         const litros = parseFloat(document.getElementById('v-litros').value) || 0;
         const kmIni = parseFloat(document.getElementById('v-km-inicial').value) || 0;
         const kmFim = parseFloat(document.getElementById('v-km-final').value) || 0;
-
         const dist = kmFim > kmIni ? (kmFim - kmIni) : 0;
         document.getElementById('v-distancia-preview').innerText = `Distância: ${dist.toLocaleString('pt-BR')} km`;
 
         if (litros > 0 && dist > 0) {
-            const media = dist / litros;
-            document.getElementById('v-media-preview').innerText = `${media.toFixed(2)} km/L`;
+            document.getElementById('v-media-preview').innerText = `${(dist / litros).toFixed(2)} km/L`;
         } else {
             document.getElementById('v-media-preview').innerText = '0.00 km/L';
         }
     }
 
-    // Auto-fill Last KM
     function autoFillLastKM() {
-        if (appData.viagens.length > 0) {
-            const lastKm = appData.viagens[appData.viagens.length - 1].kmFinal;
-            document.getElementById('v-km-inicial').value = lastKm;
+        if (window.appData && window.appData.viagens.length > 0) {
+            document.getElementById('v-km-inicial').value = window.appData.viagens[window.appData.viagens.length - 1].kmFinal;
             calcMedia();
         } else {
             alert('Nenhum registro anterior encontrado.');
         }
     }
 
-    // Add Viagem Item
-    function addViagem(e) {
-        e.preventDefault();
-        const data = document.getElementById('v-data').value;
-        const cidade = document.getElementById('v-cidade').value;
-        const posto = document.getElementById('v-posto').value;
-        const litros = parseFloat(document.getElementById('v-litros').value) || 0;
-        const arla = parseFloat(document.getElementById('v-arla').value) || 0;
-        const kmInicial = parseFloat(document.getElementById('v-km-inicial').value) || 0;
-        const kmFinal = parseFloat(document.getElementById('v-km-final').value) || 0;
-
-        if (kmFinal <= kmInicial) {
-            alert('O KM Final deve ser maior que o KM Inicial!');
-            return;
-        }
-
-        const dist = kmFinal - kmInicial;
-        const media = litros > 0 ? (dist / litros).toFixed(2) : '0.00';
-
-        appData.viagens.push({ data, cidade, posto, litros, arla, kmInicial, kmFinal, dist, media });
-        saveData();
-        render();
-        
-        // Reset form partially
-        document.getElementById('v-km-inicial').value = kmFinal;
-        document.getElementById('v-km-final').value = '';
-        document.getElementById('v-litros').value = '';
-        document.getElementById('v-arla').value = '';
-        calcMedia();
-    }
-
-    // Add Despesa Item
-    function addDespesa(e) {
-        e.preventDefault();
-        const data = document.getElementById('d-data').value;
-        const desc = document.getElementById('d-desc').value || 'Sem descrição';
-        const valAlim = parseFloat(document.getElementById('d-valor-alim').value) || 0;
-        const valOutros = parseFloat(document.getElementById('d-valor-outros').value) || 0;
-
-        appData.despesas.push({
-            data,
-            categoria: currentCategory,
-            valAlim,
-            valOutros,
-            valorTotal: currentCategory === 'alimentacao' ? valAlim : valOutros,
-            desc
-        });
-
-        saveData();
-        render();
-
-        document.getElementById('d-valor-alim').value = '';
-        document.getElementById('d-valor-outros').value = '';
-        document.getElementById('d-desc').value = '';
-    }
-
-    // Add Manutencao Item
-    function addManutencao(e) {
-        e.preventDefault();
-        const data = document.getElementById('m-data').value;
-        const empresa = document.getElementById('m-empresa').value;
-        const servico = document.getElementById('m-servico').value;
-        const valor = parseFloat(document.getElementById('m-valor').value) || 0;
-
-        appData.manutencoes.push({ data, empresa, servico, valor });
-        saveData();
-        render();
-
-        document.getElementById('m-empresa').value = '';
-        document.getElementById('m-servico').value = '';
-        document.getElementById('m-valor').value = '';
-    }
-
-    // Save & Load Local Storage
-    function saveData() {
-        localStorage.setItem('driverApp_data', JSON.stringify(appData));
-    }
-
-    function loadData() {
-        const saved = localStorage.getItem('driverApp_data');
-        if (saved) {
-            appData = JSON.parse(saved);
-        }
-        render();
-    }
-
-    function resetViagem() {
-        if (confirm('Deseja realmente finalizar a viagem atual e limpar todos os dados cadastrados?')) {
-            appData = { viagens: [], despesas: [], manutencoes: [] };
-            saveData();
-            render();
-            alert('Viagem reiniciada com sucesso!');
-        }
-    }
-
-    // Main Render Function
     function render() {
-        // Render Lists
-        const listV = document.getElementById('list-viagens');
-        if (appData.viagens.length === 0) {
-            listV.innerHTML = `<div class="empty-state">Nenhum abastecimento/trecho registrado ainda.</div>`;
+        const appData = window.appData || { viagens: [], despesas: [], manutencoes: [], status: "Em Andamento" };
+
+        // Atualizar Status do Cabeçalho
+        const headerStatus = document.getElementById('header-status');
+        if (appData.status === "Concluída") {
+            headerStatus.innerText = "● Viagem Concluída";
+            headerStatus.className = "badge-status concluida";
         } else {
-            listV.innerHTML = appData.viagens.map(item => `
+            headerStatus.innerText = "● Viagem Em Andamento";
+            headerStatus.className = "badge-status";
+        }
+
+        // Renderizar Lista de Viagens
+        const listV = document.getElementById('list-viagens');
+        listV.innerHTML = appData.viagens.length === 0 ? `<div class="empty-state">Nenhum abastecimento registrado.</div>` :
+            appData.viagens.map(item => `
                 <div class="record-item">
                     <div>
                         <div class="record-info-main">${item.posto} (${item.cidade})</div>
-                        <div class="record-info-sub">${item.data} • ${item.dist} km • ${item.litros} Litros</div>
+                        <div class="record-info-sub">${item.data} • ${item.dist} km • ${item.litros} L</div>
                     </div>
-                    <div class="record-val">
-                        ${item.media} <span style="font-size:0.7rem; font-weight:normal">km/L</span>
-                        ${item.arla > 0 ? `<div style="font-size:0.68rem; color:var(--text-secondary)">ARLA: R$ ${item.arla.toFixed(2)}</div>` : ''}
-                    </div>
+                    <div class="record-val">${item.media} <span style="font-size:0.7rem">km/L</span></div>
                 </div>
             `).join('');
-        }
 
+        // Renderizar Lista de Despesas
         const listD = document.getElementById('list-despesas');
-        if (appData.despesas.length === 0) {
-            listD.innerHTML = `<div class="empty-state">Nenhuma despesa lançada nesta viagem.</div>`;
-        } else {
-            listD.innerHTML = appData.despesas.map(item => `
+        listD.innerHTML = appData.despesas.length === 0 ? `<div class="empty-state">Nenhuma despesa lançada.</div>` :
+            appData.despesas.map(item => `
                 <div class="record-item">
                     <div>
                         <div class="record-info-main">${item.desc}</div>
-                        <div class="record-info-sub">
-                            <span class="badge-tag ${item.categoria === 'alimentacao' ? 'alim' : 'outros'}">
-                                ${item.categoria === 'alimentacao' ? 'Alimentação' : 'Outros'}
-                            </span>
-                            • ${item.data}
-                        </div>
+                        <div class="record-info-sub"><span class="badge-tag ${item.categoria === 'alimentacao' ? 'alim' : 'outros'}">${item.categoria === 'alimentacao' ? 'Alimentação' : 'Outros'}</span> • ${item.data}</div>
                     </div>
                     <div class="record-val">R$ ${item.valorTotal.toFixed(2)}</div>
                 </div>
             `).join('');
-        }
 
+        // Renderizar Lista de Manutenções
         const listM = document.getElementById('list-manutencoes');
-        if (appData.manutencoes.length === 0) {
-            listM.innerHTML = `<div class="empty-state">Nenhuma manutenção registrada.</div>`;
-        } else {
-            listM.innerHTML = appData.manutencoes.map(item => `
+        listM.innerHTML = appData.manutencoes.length === 0 ? `<div class="empty-state">Nenhuma manutenção registrada.</div>` :
+            appData.manutencoes.map(item => `
                 <div class="record-item">
                     <div>
                         <div class="record-info-main">${item.servico}</div>
@@ -861,21 +832,13 @@
                     <div class="record-val">R$ ${item.valor.toFixed(2)}</div>
                 </div>
             `).join('');
-        }
 
-        // Calculations for Summaries & Headers
-        let totalKm = 0;
-        let totalLitros = 0;
-        let totalArla = 0;
+        // Cálculos
+        let totalKm = 0, totalLitros = 0, totalArla = 0;
         let kmIniMin = appData.viagens.length > 0 ? appData.viagens[0].kmInicial : 0;
         let kmFimMax = appData.viagens.length > 0 ? appData.viagens[appData.viagens.length - 1].kmFinal : 0;
 
-        appData.viagens.forEach(v => {
-            totalKm += v.dist;
-            totalLitros += v.litros;
-            totalArla += v.arla;
-        });
-
+        appData.viagens.forEach(v => { totalKm += v.dist; totalLitros += v.litros; totalArla += (v.arla || 0); });
         let totalAlim = appData.despesas.filter(d => d.categoria === 'alimentacao').reduce((a, b) => a + b.valorTotal, 0);
         let totalOutros = appData.despesas.filter(d => d.categoria === 'outros').reduce((a, b) => a + b.valorTotal, 0);
         let totalManut = appData.manutencoes.reduce((a, b) => a + b.valor, 0);
@@ -883,12 +846,10 @@
         let mediaGeral = totalLitros > 0 ? (totalKm / totalLitros).toFixed(2) : '0.00';
         let custoGeral = totalArla + totalAlim + totalOutros + totalManut;
 
-        // Update Header
         document.getElementById('hdr-km-total').innerText = `${totalKm.toLocaleString('pt-BR')} km`;
         document.getElementById('hdr-media-geral').innerText = `${mediaGeral} km/L`;
         document.getElementById('hdr-gasto-total').innerText = `R$ ${custoGeral.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
 
-        // Update Resumo Tab
         document.getElementById('sum-km-ini').innerText = `${kmIniMin.toLocaleString('pt-BR')} km`;
         document.getElementById('sum-km-fim').innerText = `${kmFimMax.toLocaleString('pt-BR')} km`;
         document.getElementById('sum-km-total').innerText = `${totalKm.toLocaleString('pt-BR')} km`;
@@ -901,6 +862,15 @@
         document.getElementById('sum-total-geral').innerText = `R$ ${custoGeral.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
     }
 </script>
+</body>
+</html>
+   
+   
+    
+  
+       
 
+    
 
-</body></html>
+ 
+                        
